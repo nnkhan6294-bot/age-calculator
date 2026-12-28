@@ -1,18 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
-<head>
-<meta name="google-site-verification" content="Yx73SlDtBSh6LZ-YTDoXZyJVRvu-Si4B6Wh3iVrwcX4" />
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="Yx73SlDtBSh6LZ-YTDoXZyJVRvu-Si4B6Wh3iVrwcX4">
+
+  <!-- Google AdSense Publisher ID -->
+  <meta name="google-adsense-account" content="ca-pub-8699758894187286">
+
+  <!-- Google AdSense Script -->
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8699758894187286"
+    crossorigin="anonymous">
+  </script>
 
   <title>Free Age Calculator - Calculate Your Exact Age | NK</title>
 
   <meta name="description" content="Calculate your exact age in years, months and days with our free online age calculator. Find total days lived, your birth day and next birthday countdown.">
+
   <meta name="keywords" content="age calculator, calculate age, date of birth calculator, exact age calculator, birthday calculator">
+
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#12b8ad">
 
@@ -168,6 +177,7 @@
       border-bottom: 1px solid #dddddd;
       font-size: 15px;
       line-height: 1.5;
+      overflow: auto;
     }
 
     .result-item:last-child {
@@ -229,17 +239,29 @@
 
     footer {
       background: #eeeeee;
-      padding: 22px 12px;
+      padding: 25px 12px;
       text-align: center;
       font-size: 13px;
       line-height: 2;
       margin-top: 30px;
+      border-top: 1px solid #dddddd;
+    }
+
+    footer nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
     footer a {
       color: #1769c2;
       text-decoration: none;
       margin: 0 5px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 400px) {
@@ -321,7 +343,9 @@
         >
       </div>
 
-      <div class="field-help">Enter Month / Day / Year. Example: 04 / 25 / 1997</div>
+      <div class="field-help">
+        Enter Month / Day / Year. Example: 04 / 25 / 1997
+      </div>
 
       <label for="endMonth">Age at the Date of</label>
 
@@ -354,15 +378,17 @@
         >
       </div>
 
-      <div class="field-help">Enter the date up to which you want to calculate your age.</div>
+      <div class="field-help">
+        Enter the date up to which you want to calculate your age.
+      </div>
 
       <button type="button" onclick="calculateAge()">
         Calculate My Age
       </button>
 
-      <div class="error" id="error"></div>
+      <div class="error" id="error" role="alert"></div>
 
-      <section class="results" id="results">
+      <section class="results" id="results" aria-live="polite">
 
         <h2>Your Age Result</h2>
 
@@ -435,11 +461,8 @@
     <section class="trust-section">
 
       <div class="trust-item">✓ Free to Use</div>
-
       <div class="trust-item">✓ No Registration Required</div>
-
       <div class="trust-item">✓ Private Date Calculation</div>
-
       <div class="trust-item">✓ Instant Results</div>
 
     </section>
@@ -447,55 +470,62 @@
   </main>
 
   <footer>
-
-    <div>
-      <a href="about.html">About Us</a> |
-      <a href="contact.html">Contact Us</a> |
-      <a href="privacy.html">Privacy Policy</a>
-    </div>
-
-    <div>
-      <a href="terms.html">Terms & Conditions</a> |
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms and Conditions</a>
       <a href="disclaimer.html">Disclaimer</a>
-    </div>
+    </nav>
 
-    <p>© 2026 NK Age Calculator. All Rights Reserved.</p>
-
+    <p>© 2026 Age Calculator. All Rights Reserved.</p>
   </footer>
 
   <script>
 
+    // Create a UTC date without JavaScript's special handling of years 1-99.
+    function createUTCDate(year, month, day) {
+      const date = new Date(0);
+      date.setUTCHours(0, 0, 0, 0);
+      date.setUTCFullYear(year, month - 1, day);
+      return date;
+    }
+
     function makeDate(monthId, dayId, yearId) {
 
-      const month = Number(document.getElementById(monthId).value);
-      const day = Number(document.getElementById(dayId).value);
-      const year = Number(document.getElementById(yearId).value);
+      const monthText = document.getElementById(monthId).value.trim();
+      const dayText = document.getElementById(dayId).value.trim();
+      const yearText = document.getElementById(yearId).value.trim();
+
+      if (!monthText || !dayText || !yearText) {
+        return null;
+      }
 
       if (
-        !document.getElementById(monthId).value.trim() ||
-        !document.getElementById(dayId).value.trim() ||
-        !document.getElementById(yearId).value.trim()
+        !/^\d+$/.test(monthText) ||
+        !/^\d+$/.test(dayText) ||
+        !/^\d+$/.test(yearText)
       ) {
         return null;
       }
+
+      const month = Number(monthText);
+      const day = Number(dayText);
+      const year = Number(yearText);
 
       if (
         !Number.isInteger(month) ||
         !Number.isInteger(day) ||
-        !Number.isInteger(year)
-      ) {
-        return null;
-      }
-
-      if (
+        !Number.isInteger(year) ||
         month < 1 || month > 12 ||
         day < 1 || day > 31 ||
-        year < 1 || year > 9999
+        year < 100 || year > 9999
       ) {
         return null;
       }
 
-      const date = new Date(Date.UTC(year, month - 1, day));
+      const date = createUTCDate(year, month, day);
 
       if (
         date.getUTCFullYear() !== year ||
@@ -506,6 +536,24 @@
       }
 
       return date;
+    }
+
+    // February 29 birthdays are observed on February 28
+    // in years that do not have February 29.
+    function getBirthdayDate(year, birthMonth, birthDay) {
+
+      if (
+        birthMonth === 2 &&
+        birthDay === 29 &&
+        !(
+          year % 400 === 0 ||
+          (year % 4 === 0 && year % 100 !== 0)
+        )
+      ) {
+        return createUTCDate(year, 2, 28);
+      }
+
+      return createUTCDate(year, birthMonth, birthDay);
     }
 
     function calculateAge() {
@@ -542,19 +590,22 @@
         return;
       }
 
-      let years = end.getUTCFullYear() - birth.getUTCFullYear();
-      let months = end.getUTCMonth() - birth.getUTCMonth();
-      let days = end.getUTCDate() - birth.getUTCDate();
+      let years =
+        end.getUTCFullYear() - birth.getUTCFullYear();
+
+      let months =
+        end.getUTCMonth() - birth.getUTCMonth();
+
+      let days =
+        end.getUTCDate() - birth.getUTCDate();
 
       if (days < 0) {
         months--;
 
-        const previousMonthDays = new Date(
-          Date.UTC(
-            end.getUTCFullYear(),
-            end.getUTCMonth(),
-            0
-          )
+        const previousMonthDays = createUTCDate(
+          end.getUTCFullYear(),
+          end.getUTCMonth() + 1,
+          0
         ).getUTCDate();
 
         days += previousMonthDays;
@@ -565,11 +616,10 @@
         months += 12;
       }
 
-      const difference =
-        Math.floor(
-          (end.getTime() - birth.getTime()) /
-          (1000 * 60 * 60 * 24)
-        );
+      const difference = Math.floor(
+        (end.getTime() - birth.getTime()) /
+        (1000 * 60 * 60 * 24)
+      );
 
       const weekdays = [
         "Sunday",
@@ -581,20 +631,24 @@
         "Saturday"
       ];
 
-      const birthDayName = weekdays[birth.getUTCDay()];
+      const birthDayName =
+        weekdays[birth.getUTCDay()];
 
-      let nextBirthday = new Date(Date.UTC(
+      const birthMonth = birth.getUTCMonth() + 1;
+      const birthDay = birth.getUTCDate();
+
+      let nextBirthday = getBirthdayDate(
         end.getUTCFullYear(),
-        birth.getUTCMonth(),
-        birth.getUTCDate()
-      ));
+        birthMonth,
+        birthDay
+      );
 
       if (nextBirthday.getTime() <= end.getTime()) {
-        nextBirthday = new Date(Date.UTC(
+        nextBirthday = getBirthdayDate(
           end.getUTCFullYear() + 1,
-          birth.getUTCMonth(),
-          birth.getUTCDate()
-        ));
+          birthMonth,
+          birthDay
+        );
       }
 
       const daysUntil = Math.round(
@@ -610,7 +664,9 @@
         nextBirthday.getUTCFullYear();
 
       document.getElementById("exactAge").textContent =
-        years + " Years, " + months + " Months, " + days + " Days";
+        years + " Years, " +
+        months + " Months, " +
+        days + " Days";
 
       document.getElementById("totalDays").textContent =
         difference.toLocaleString("en-US") + " Days";
@@ -646,16 +702,6 @@
 
   </script>
 
-<footer style="text-align:center; padding:25px 10px; margin-top:30px; border-top:1px solid #ddd;">
-  <nav style="display:flex; justify-content:center; flex-wrap:wrap; gap:15px;">
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms and Conditions</a>
-  </nav>
-  <p>© 2026 Age Calculator. All rights reserved.</p>
-</footer>
-
 </body>
 </html>
+ l
