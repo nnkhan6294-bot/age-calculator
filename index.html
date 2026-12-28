@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Age Calculator - Calculate Your Exact Age Online</title>
+
+  <meta name="description" content="Calculate your exact age in years, months and days. Find your next birthday, total days lived and the weekday you were born. Free online age calculator.">
+
+  <meta name="keywords" content="age calculator, calculate age, age calculator by date of birth, exact age calculator, birthday countdown, total days lived, birth day finder">
+
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Age Calculator">
+
+  <!-- Google Search Console verification:
+  Replace YOUR_VERIFICATION_CODE with your actual code.
+  <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE">
+  -->
+
+  <!-- Add your canonical URL after publishing your website:
+  <link rel="canonical" href="https://YOUR-DOMAIN/">
+  -->
+
+  <meta property="og:title" content="Free Age Calculator">
+  <meta property="og:description" content="Calculate your exact age online for free.">
+  <meta property="og:type" content="website">
+
+  <!-- Google AdSense:
+  Add the official AdSense script here after receiving your publisher ID
+  and following Google's instructions.
+  -->
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      color: #172033;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5eaf2;
+      padding: 18px 16px;
+    }
+
+    .nav {
+      max-width: 950px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      color: #1769e0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .nav a {
+      color: #34445b;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 39px);
+      color: #152b50;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #68758a;
+      font-size: 15px;
+    }
+
+    .calculator {
+      background: white;
+      border: 1px solid #e1e8f1;
+      border-radius: 17px;
+      padding: 25px;
+      box-shadow: 0 5px 22px rgba(24, 48, 80, .05);
+    }
+
+    .input-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 16px;
+      margin-bottom: 17px;
+      background: white;
+      color: #172033;
+    }
+
+    input:focus {
+      outline: 2px solid #8bb8ff;
+      border-color: #1769e0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 13px 19px;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #1769e0;
+      color: white;
+      flex: 1;
+    }
+
+    .secondary {
+      background: #eaf0f8;
+      color: #263b59;
+    }
+
+    button:hover {
+      opacity: .88;
+    }
+
+    .message {
+      margin-top: 14px;
+      color: #b42318;
+      font-size: 14px;
+    }
+
+    .results {
+      display: none;
+      margin-top: 25px;
+    }
+
+    .results h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #18365d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .result-card {
+      background: #f0f6ff;
+      padding: 17px;
+      border-radius: 11px;
+      border: 1px solid #dceaff;
+    }
+
+    .result-card span {
+      display: block;
+      color: #53657e;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .result-card strong {
+      color: #145bc1;
+      font-size: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .feature-section {
+      margin-top: 35px;
+    }
+
+    .feature-section h2 {
+      margin-bottom: 12px;
+      font-size: 23px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid #e5eaf2;
+      border-radius: 12px;
+      padding: 17px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 17px;
+      color: #194c91;
+      margin-bottom: 5px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .info {
+      background: white;
+      padding: 22px;
+      border-radius: 13px;
+      margin-top: 30px;
+      border: 1px solid #e5eaf2;
+    }
+
+    .info h2 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .info p {
+      font-size: 14px;
+      color: #59677a;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #172b49;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #c8dcff;
+      text-decoration: none;
+      margin: 0 7px;
+      font-size: 13px;
+    }
+
+    footer p {
+      margin-top: 13px;
+      font-size: 12px;
+      color: #c4d0e0;
+    }
+
+    @media (max-width: 520px) {
+      .calculator {
+        padding: 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-card.full {
+        grid-column: auto;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">Age Calculator</div>
+    <a href="#calculator">Calculate Your Age</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Free Age Calculator</h1>
+    <p>Calculate your exact age in years, months and days.</p>
+  </section>
+
+  <section class="calculator" id="calculator">
+
+    <label class="input-label" for="birthDate">
+      Enter Your Date of Birth
+    </label>
+
+    <input type="date" id="birthDate">
+
+    <div class="buttons">
+      <button class="primary" onclick="calculateAge()">
+        Calculate Age
+      </button>
+
+      <button class="secondary" onclick="resetCalculator()">
+        Reset
+      </button>
+    </div>
+
+    <p class="message" id="message" role="alert"></p>
+
+    <div class="results" id="results" aria-live="polite">
+
+      <h2>Your Age Results</h2>
+
+      <div class="grid">
+
+        <div class="result-card">
+          <span>Exact Age</span>
+          <strong id="exactAge">-</strong>
+        </div>
+
+        <div class="result-card">
+          <span>Next Birthday</span>
+          <strong id="nextBirthday">-</strong>
+        </div>
+
+        <div class="result-card">
+          <span>Days Until Birthday</span>
+          <strong id="daysLeft">-</strong>
+        </div>
+
+        <div class="result-card">
+          <span>Total Days Lived</span>
+          <strong id="totalDays">-</strong>
+        </div>
+
+        <div class="result-card full">
+          <span>Day You Were Born</span>
+          <strong id="birthWeekday">-</strong>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <section class="feature-section">
+    <h2>Our Age Calculator Features</h2>
+
+    <div class="feature">
+      <h3>1. Exact Age Calculator</h3>
+      <p>Calculate your age in complete years, months and days using your date of birth.</p>
+    </div>
+
+    <div class="feature">
+      <h3>2. Birthday Countdown</h3>
+      <p>Find your next birthday and see how many days are remaining.</p>
+    </div>
+
+    <div class="feature">
+      <h3>3. Total Days Calculator</h3>
+      <p>Discover the total number of calendar days between your birth date and today.</p>
+    </div>
+
+    <div class="feature">
+      <h3>4. Birth Day Finder</h3>
+      <p>Find the exact weekday on which you were born.</p>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>How to Use the Age Calculator</h2>
+    <p>Step 1: Select your date of birth from the date picker.</p>
+    <p>Step 2: Click the Calculate Age button.</p>
+    <p>Step 3: View your exact age, next birthday, total days lived and birth weekday.</p>
+    <p>This free age calculator works on mobile phones, tablets and computers.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+
+  <p>© <span id="year"></span> Age Calculator. All rights reserved.</p>
+</footer>
+
+<script>
+  const birthInput = document.getElementById("birthDate");
+
+  function utcDate(year, month, day) {
+    return new Date(Date.UTC(year, month, day));
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC"
+    });
+  }
+
+  function addYearsClamped(date, years) {
+    const year = date.getUTCFullYear() + years;
+    const month = date.getUTCMonth();
+    const day = date.getUTCDate();
+    const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+
+    return utcDate(year, month, Math.min(day, lastDay));
+  }
+
+  function calculateAge() {
+    const message = document.getElementById("message");
+    const results = document.getElementById("results");
+
+    message.textContent = "";
+    results.style.display = "none";
+
+    if (!birthInput.value) {
+      message.textContent = "Please enter your date of birth.";
+      return;
+    }
+
+    const parts = birthInput.value.split("-").map(Number);
+    const birth = utcDate(parts[0], parts[1] - 1, parts[2]);
+
+    const todayLocal = new Date();
+    const today = utcDate(
+      todayLocal.getFullYear(),
+      todayLocal.getMonth(),
+      todayLocal.getDate()
+    );
+
+    if (
+      birth.getUTCFullYear() !== parts[0] ||
+      birth.getUTCMonth() !== parts[1] - 1 ||
+      birth.getUTCDate() !== parts[2]
+    ) {
+      message.textContent = "Please enter a valid date.";
+      return;
+    }
+
+    if (birth > today) {
+      message.textContent = "Date of birth cannot be in the future.";
+      return;
+    }
+
+    let years = today.getUTCFullYear() - birth.getUTCFullYear();
+    let cursor = addYearsClamped(birth, years);
+
+    if (cursor > today) {
+      years--;
+      cursor = addYearsClamped(birth, years);
+    }
+
+    let months = 0;
+
+    while (months < 11) {
+      const next = new Date(Date.UTC(
+        cursor.getUTCFullYear(),
+        cursor.getUTCMonth() + 1,
+        1
+      ));
+
+      const lastDay = new Date(Date.UTC(
+        next.getUTCFullYear(),
+        next.getUTCMonth() + 1,
+        0
+      )).getUTCDate();
+
+      next.setUTCDate(Math.min(cursor.getUTCDate(), lastDay));
+
+      if (next > today) break;
+
+      cursor = next;
+      months++;
+    }
+
+    const days = Math.floor(
+      (today.getTime() - cursor.getTime()) / 86400000
+    );
+
+    const totalDays = Math.floor(
+      (today.getTime() - birth.getTime()) / 86400000
+    );
+
+    let nextBirthday = utcDate(
+      today.getUTCFullYear(),
+      birth.getUTCMonth(),
+      birth.getUTCDate()
+    );
+
+    // Treat February 29 birthdays as February 28
+    // in non-leap years.
+    if (
+      birth.getUTCMonth() === 1 &&
+      birth.getUTCDate() === 29 &&
+      nextBirthday.getUTCMonth() !== 1
+    ) {
+      nextBirthday = utcDate(today.getUTCFullYear(), 1, 28);
+    }
+
+    if (nextBirthday < today) {
+      nextBirthday = utcDate(
+        today.getUTCFullYear() + 1,
+        birth.getUTCMonth(),
+        birth.getUTCDate()
+      );
+
+      if (
+        birth.getUTCMonth() === 1 &&
+        birth.getUTCDate() === 29 &&
+        nextBirthday.getUTCMonth() !== 1
+      ) {
+        nextBirthday = utcDate(today.getUTCFullYear() + 1, 1, 28);
+      }
+    }
+
+    const daysLeft = Math.floor(
+      (nextBirthday.getTime() - today.getTime()) / 86400000
+    );
+
+    const weekdays = [
+      "Sunday", "Monday", "Tuesday", "Wednesday",
+      "Thursday", "Friday", "Saturday"
+    ];
+
+    document.getElementById("exactAge").textContent =
+      `${years} Years, ${months} Months, ${days} Days`;
+
+    document.getElementById("nextBirthday").textContent =
+      formatDate(nextBirthday);
+
+    document.getElementById("daysLeft").textContent =
+      `${daysLeft} Days`;
+
+    document.getElementById("totalDays").textContent =
+      totalDays.toLocaleString("en-US") + " Days";
+
+    document.getElementById("birthWeekday").textContent =
+      weekdays[birth.getUTCDay()];
+
+    results.style.display = "block";
+  }
+
+  function resetCalculator() {
+    birthInput.value = "";
+    document.getElementById("message").textContent = "";
+    document.getElementById("results").style.display = "none";
+  }
+
+  // Prevent selecting future dates.
+  const now = new Date();
+  birthInput.max = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+  ].join("-");
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
